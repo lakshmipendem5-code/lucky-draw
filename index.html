@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lucky Draw App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        textarea {
+            width: 300px;
+            height: 150px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #winner {
+            margin-top: 20px;
+            font-size: 24px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Lucky Draw App</h1>
+
+    <p>Enter one participant name per line:</p>
+
+    <textarea id="participants"></textarea><br>
+
+    <button onclick="drawWinner()">Draw Winner</button>
+
+    <div id="winner"></div>
+
+    <script>
+        function drawWinner() {
+            let names = document
+                .getElementById("participants")
+                .value
+                .split("\n")
+                .filter(name => name.trim() !== "");
+
+            if (names.length === 0) {
+                alert("Please enter participant names.");
+                return;
+            }
+
+            let randomIndex = Math.floor(Math.random() * names.length);
+            let winner = names[randomIndex];
+
+            document.getElementById("winner").innerHTML =
+                "🎉 Winner: " + winner + " 🎉";
+        }
+    </script>
+
+</body>
+</html>
